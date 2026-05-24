@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        PACKAGE_USAGE_STATS is a special (privileged) permission that cannot be
+        granted at runtime. Users must grant it manually via
+        Settings → Digital Wellbeing / Usage Access.
+        Add this to your app's AndroidManifest.xml:
+    -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
+        Required on Android 11+ (API 30) to query arbitrary installed packages.
+        Without this, getInstalledApps() will only return packages that have
+        matched your app via <queries>. Add to your app's manifest or declare
+        a <queries> block for specific packages you care about.
+    -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+</manifest>
